@@ -11,6 +11,7 @@ Estas instrucciones están escritas para que las siga un agente de IA. Si eres u
 - No pidas, escribas ni guardes en el repositorio contraseñas ni tokens. Los inicios de sesión los completa la persona.
 - Los servidores locales no terminan solos: ejecútalos en segundo plano.
 - No cambies contenido ni metadatos del sitio salvo que la persona lo pida.
+- No ejecutes `npm audit fix --force`: cambia la versión de Astro. Los avisos de `npm audit` no impiden trabajar.
 
 ## Estructura
 
@@ -24,7 +25,7 @@ Estas instrucciones están escritas para que las siga un agente de IA. Si eres u
 
 ## Desarrollo en Astro
 
-Requiere Node.js 22.19 o superior (`node -v`).
+Requiere Node.js 22.23.4 o superior (`node -v`). El staging local y el despliegue usan la misma versión.
 
 ```bash
 npm install
