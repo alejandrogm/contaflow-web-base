@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoForm from '../components/DemoForm.astro';
+---
+<Base
+  title="Agenda una demo de Contaflow"
+  description="Escríbenos y resolvemos tus dudas sobre Contaflow."
+>
+  <section class="page-header">
+    <div class="container">
+      <h1>Contacto</h1>
+      <p class="lead">¿Tienes preguntas? Escríbenos y te respondemos lo antes posible.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-2 form-grid">
+      <DemoForm />
+      <div class="aside-block">
+        <h3>Oficina</h3>
+        <p>Calle 93 # 13-24, Bogotá, Colombia</p>
+        <h3>Correo</h3>
+        <p>hola@contaflow.co</p>
+        <h3>Horario</h3>
+        <p>Lunes a viernes, 8:00 a. m. a 6:00 p. m.</p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', (p) => !p.data.hidden)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const fmt = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Blog | Contaflow" description="Artículos sobre contabilidad, impuestos, facturación electrónica y nómina para empresas.">
+  <section class="page-header">
+    <div class="container narrow">
+      <h1>Blog</h1>
+      <p class="lead">Artículos sobre contabilidad, impuestos y gestión empresarial.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <ul class="post-list">
+        {posts.map((p) => (
+          <li>
+            <a href={`/blog/${p.id}`}>{p.data.h1 ?? p.data.title}</a>
+            <span>{fmt.format(p.data.date)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

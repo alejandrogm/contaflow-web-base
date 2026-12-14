@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base
+  title="Software de contabilidad para pymes y contadores | Contaflow"
+  description="Lleva la contabilidad de una o varias empresas con estados financieros, conciliación bancaria y reportes de impuestos en Contaflow."
+  canonical="/"
+>
+  <section class="hero">
+    <div class="container">
+      <h1>Software de contabilidad para pymes y contadores</h1>
+      <div class="hero-foot">
+        <p class="lead">Gestiona la contabilidad de tu empresa o de todos tus clientes desde una sola cuenta, con la información de facturación y nómina conectada.</p>
+        <div class="hero-actions"><a href="/agenda-una-demo" class="btn btn-primary">Agenda una demo</a></div>
+      </div>
+      <div class="hero-visual">
+        <img src="/img/contabilidad-reportes.jpg" alt="Estado de resultados en Contaflow" />
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card"><h3>Multiempresa</h3><p>Los contadores administran varias empresas y cambian entre ellas en un clic.</p></div>
+        <div class="card"><h3>Estados financieros</h3><p>Balance general, estado de resultados y libro auxiliar al día.</p></div>
+        <div class="card"><h3>Conciliación bancaria</h3><p>Importa los extractos y concilia los movimientos con tus registros.</p></div>
+        <div class="card"><h3>Impuestos</h3><p>Reportes de IVA, retención en la fuente e ICA listos para declarar.</p></div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

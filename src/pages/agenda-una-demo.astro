@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoForm from '../components/DemoForm.astro';
+---
+<Base
+  title="Agenda una demo de Contaflow"
+  description="Agenda una demostración personalizada de Contaflow con uno de nuestros asesores."
+>
+  <section class="page-header">
+    <div class="container">
+      <h1>Agenda una demo</h1>
+      <p class="lead">Déjanos tus datos y un asesor te mostrará cómo Contaflow se adapta a tu negocio.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-2 form-grid">
+      <DemoForm submitLabel="Agendar demo" showCompanySize />
+      <div class="aside-block">
+        <h3>En la demo verás</h3>
+        <ul>
+          <li>Cómo emitir una factura electrónica.</li>
+          <li>Cómo liquidar la nómina del mes.</li>
+          <li>Los reportes contables e impositivos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

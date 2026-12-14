@@ -1,0 +1,37 @@
+---
+interface Props { submitLabel?: string; showCompanySize?: boolean }
+const { submitLabel = 'Enviar', showCompanySize = false } = Astro.props;
+---
+<form class="form" data-form>
+  <label>Nombre completo <input name="nombre" required autocomplete="name" /></label>
+  <label>Correo electrónico <input name="email" type="email" required autocomplete="email" /></label>
+  <label>Teléfono <input name="telefono" type="tel" autocomplete="tel" /></label>
+  <label>Empresa <input name="empresa" autocomplete="organization" /></label>
+  {showCompanySize && (
+    <label>¿Qué te describe mejor?
+      <select name="perfil">
+        <option>Soy dueño de una pyme</option>
+        <option>Soy contador independiente</option>
+        <option>Trabajo en una firma contable</option>
+        <option>Otro</option>
+      </select>
+    </label>
+  )}
+  {!showCompanySize && <label>Mensaje <textarea name="mensaje" rows="4"></textarea></label>}
+  <button type="submit" class="btn btn-primary">{submitLabel}</button>
+  <div class="form-success" role="status">¡Gracias! Un asesor te contactará pronto.</div>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        await fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      } catch {}
+      form.querySelectorAll('input, select, textarea, button').forEach((el) => ((el as HTMLInputElement).disabled = true));
+      const ok = form.querySelector<HTMLElement>('.form-success');
+      if (ok) ok.style.display = 'block';
+    });
+  });
+</script>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+const logos = ['bancolombia', 'davivienda', 'bbva', 'nequi', 'shopify', 'woocommerce', 'mercadolibre', 'excel', 'google-sheets', 'wompi', 'siesa', 'zapier'];
+---
+<Base
+  title="Integraciones | Contaflow"
+  description="Integraciones de Contaflow."
+>
+  <section class="page-header">
+    <div class="container">
+      <h1>Integraciones</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-4">
+        {logos.map((l) => (
+          <div class="logo-tile"><img src={`/logos/${l}.svg`} alt={l} width="200" height="80" /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

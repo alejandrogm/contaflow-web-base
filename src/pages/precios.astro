@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+const plans = [
+  { name: 'Emprendedor', for: 'Para quienes están empezando', features: ['Facturación electrónica', 'Clientes y productos', 'Reportes básicos'] },
+  { name: 'Pyme', for: 'Para empresas en crecimiento', features: ['Todo lo del plan Emprendedor', 'Nómina electrónica', 'Contabilidad', 'Varios usuarios'] },
+  { name: 'Contador', for: 'Para contadores con varios clientes', features: ['Todo lo del plan Pyme', 'Multiempresa', 'Reportes avanzados', 'Soporte prioritario'] },
+];
+---
+<Base
+  title="Precios | Contaflow"
+  description="Conoce los planes de Contaflow y encuentra el que mejor se adapta a tu empresa."
+>
+  <section class="page-header">
+    <div class="container">
+      <h1>Planes y precios</h1>
+      <p class="lead">Tenemos un plan para cada tipo de negocio. Contáctanos y te ayudamos a elegir el tuyo.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {plans.map((p) => (
+          <div class="card plan">
+            <h3>{p.name}</h3>
+            <p>{p.for}</p>
+            <div class="price">Contáctanos</div>
+            <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+            <a href="/agenda-una-demo" class="btn btn-primary">Agenda una demo</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

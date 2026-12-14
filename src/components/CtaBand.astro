@@ -1,0 +1,11 @@
+---
+interface Props { title?: string; text?: string }
+const { title = '¿Quieres ver Contaflow en acción?', text = 'Un asesor te muestra la plataforma en 30 minutos.' } = Astro.props;
+---
+<section class="cta-band">
+  <div class="container">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <a href="/agenda-una-demo" class="btn">Agenda una demo</a>
+  </div>
+</section>
